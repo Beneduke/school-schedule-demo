@@ -1,1 +1,47 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мій розклад 6-Б · вебверсія 2.2</title><link rel="stylesheet" href="style.css"></head><body><main><header><h1>📚 Мій розклад · 6-Б</h1><div id="subtitle">Завантаження розкладу…</div></header><nav class="nav" id="nav"><button data-page="today" class="active">Сьогодні</button><button data-page="week">Тиждень</button><button data-page="subjects">Предмети</button><button data-page="cycle">Цикл і канікули</button><button data-page="history">Історія</button></nav><section id="screen"><div class="card">Завантаження…</div></section><p class="muted small">Версія 2.2. Демонстраційні дані. Ваш справжній розклад можна імпортувати з резервної копії JSON. Дані залишаються в цьому браузері, сімейної синхронізації ще немає.</p></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Мій розклад 6-Б · вебверсія 2.4</title>
+  <link rel="stylesheet" href="style.css?v=2.4">
+</head>
+<body>
+<main>
+  <header>
+    <h1>📚 Мій розклад · 6-Б</h1>
+    <div id="subtitle">Завантаження розкладу…</div>
+  </header>
+  <nav class="nav" id="nav" aria-label="Основна навігація">
+    <button data-page="today" class="active" type="button">День</button>
+    <button data-page="week" type="button">Тиждень</button>
+    <details class="admin-menu" id="adminMenu">
+      <summary>⚙️ Адмін</summary>
+      <div class="admin-items">
+        <button data-page="subjects" type="button">📚 Предмети</button>
+        <button data-page="cycle" type="button">📅 Цикл і канікули</button>
+        <button data-page="history" type="button">🕘 Історія</button>
+      </div>
+    </details>
+  </nav>
+  <section id="screen"><div class="card">Завантаження…</div></section>
+  <p class="muted small">Версія інтерфейсу 2.4. Дані зберігаються локально в цьому браузері. Сімейної синхронізації ще немає.</p>
+</main>
+<script src="app.js"></script>
+<script>
+(function(){
+  var nav=document.getElementById('nav'),menu=document.getElementById('adminMenu');
+  // The existing app.js already handles clicks on all data-page buttons via event delegation.
+  nav.addEventListener('click',function(event){
+    if(event.target.closest && event.target.closest('button[data-page]')) menu.open=false;
+  });
+  document.addEventListener('click',function(event){
+    if(menu.open && !menu.contains(event.target)) menu.open=false;
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape') menu.open=false;
+  });
+})();
+</script>
+</body>
+</html>
